@@ -38,11 +38,11 @@ Caveat: Do not equate durable availability with a continuously running process.
 
 Layer: Agent loop
 
-Design status: Evaluate
+Design status: Chosen direction; validate capabilities
 
-Evaluate as the main-agent harness. Keep the CLI coding worker a distinct integration.
+Use the Pi harness with Pi Durable for the main-agent loop. Keep the CLI coding worker a distinct integration. Take inspiration from Pi Durable's multiplayer capabilities when designing shared sessions across devices, including voice mode.
 
-Caveat: Pi Durable is experimental; pin compatible package versions and test recovery.
+Caveat: Pi Durable is experimental; pin compatible package versions and validate its exact persistence, recovery, and multiplayer guarantees before relying on them. April still owns its product-level task records, authorization policy, audit, and task lifecycle.
 
 [Source](https://developers.cloudflare.com/agents/harnesses/pi/)
 

@@ -516,3 +516,52 @@ Confirmed user direction: Apply no-memory mode across all devices. If the user r
 User requested deferring the remaining memory detail questions to a later session. Preserve the decisions above without inferring answers to the last two questions: correction propagation through derived summaries/profiles, and coordinator notification or dependent-work pausing after a correction. Project/global memory grouping also remains unanswered. Resume only when the user wants to revisit memory.
 
 Confirmed no-memory behavior: omit saved transcripts by default; persist until explicitly turned off with a visible indicator, including across dismissal/resummoning; apply across devices; confirm retention of any specifically requested saved artifact; never retroactively learn from the excluded conversation. Technical enforcement and offline-device propagation remain open.
+
+
+## Runtime and multi-device architecture clarifications — 4 December 2026
+
+### Pi harness and durable task ownership
+
+Chosen direction: use the Pi harness with Pi Durable for the agent loop. Validate its experimental persistence/recovery guarantees and pin compatible versions. April maintains its own authoritative domain task record alongside the harness session, including task status, parent/child links, checkpoints, authorization scope/changes, results and evidence. Use Pi Durable's multiplayer capabilities as a reference for day-one multi-device support, including voice; validate exact behavior rather than assuming it.
+
+### Task lifecycle and completion
+
+Confirmed: April or the user may decide whether an interaction is a tracked task or conversation. Tasks have concrete objectives and acceptance criteria before delegated work starts; ask for clarification when these cannot be made sufficiently concrete. Show task status, including subtask status where applicable. Completion requires successful agreed checks and April's confirmation that the result meets the original request. After a verification failure, allow at most two automatic repair attempts before surfacing the blocker. Partial completion is acceptable when April has a useful suggestion, question or next action. Do not expire tasks automatically.
+
+Pause only the work that depends on missing user input or approval where possible. Spoken interruption does not cancel delegated tasks; cancellation requires explicit user instruction.
+
+### Recovery and task context
+
+Use Pi Durable for harness-level persistence/recovery, subject to validation. Recovery should be quiet unless the plan changes or user attention is required. Preserve a concise task brief and references to relevant discussion/artifacts rather than treating the entire conversation transcript as task state. Before retrying an external action with an uncertain outcome, check the destination; ask the user if it remains uncertain.
+
+### Delegation limits and hierarchy-wide escalation
+
+Default to three delegation levels total and three concurrent subtasks per task. Descendants share the parent task's total budget. Specialists may request increased depth, concurrency or budget based on task complexity, including via suitable modes such as deep research.
+
+Use a common hierarchical escalation process for limits, permissions, access, and tool/process/model needs. Each agent can resolve requests within its own policy; otherwise it escalates to its parent, continuing to April and finally the user. Persist escalation requests, decisions and any resulting changes to limits, access or permissions. This does not bypass centrally enforced policy or mandatory explicit user approval, including private-vault access.
+
+### Task contract and reporting
+
+Every task specifies its objective, acceptance criteria, allowed resources/actions and budget. Subtasks inherit scope and limits unless an escalation is approved; changes are persisted. Completion reports include the result, checks and outcomes, side effects, remaining uncertainty, and linked evidence where practical. Evidence/reporting details may be refined later.
+
+### Multi-device and local capability behavior
+
+Provide multiplayer from day one. A second device joining voice offers the choice to join the existing session or create a new one. Track activity per device and send task progress to active devices. How to route updates when no device is active is deferred for later design.
+
+Build capabilities to be cloud-capable where possible. When a task requires a local capability on an unavailable device, wait for that device to reconnect. If voice does not recover within the existing approximately five-second attempt, preserve the task and conversation and wait for manual resumption.
+
+### Approval and policy escalation
+
+The central approval service evaluates requests against standing rules first. Higher-level agents may resolve escalations when their own policy permits; otherwise requests continue up the hierarchy to the user. The service records and enforces decisions. Revocation immediately blocks further capability use and pauses dependent work while unrelated authorized work continues. Approval records include the request, exact scope shown, decision, grant duration, policy version and later revocation.
+
+### Plugin execution defaults
+
+Confirmed defaults: integrations and specialists run in the cloud unless they need a local device, in which case they use a scoped local endpoint; artifact renderers run in an isolated client surface. Defer updates incompatible with the current host/core, keeping the working version active. Interactive artifacts remain display-only by default without file or network access, requesting specific access through central approval when needed.
+
+### File-sync project relationship
+
+Co-develop the existing `file_sync` project separately for now; reconsider incorporating it as an April package once the integration boundary is clear. Its proposed Rust sync core and Cloudflare API appear relevant, but client-language/platform timing and file constraints need evaluation. Keep synchronization separate from agent authorization: syncing a private vault does not grant agents permission to read it.
+
+### Mac client and GUI evaluation
+
+Before selecting or implementing a GUI framework, compare a shortlist by building the same small Mac prototype: voice activation/overlay plus a basic artifact view. Measure idle resource use and fluidity under voice/artifact load; derive numeric targets from observed results rather than guessing them in advance. Present the shortlist and recommendation before selecting a framework. No framework is selected by this evaluation plan.

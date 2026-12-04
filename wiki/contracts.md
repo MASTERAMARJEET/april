@@ -24,11 +24,37 @@ provenance / retention / nextRecommendedAction
 ## Lifecycle
 
 ```text
-Requested → Authorized → Queued → Running → Verifying → Completed
-Alternative outcomes: Needs attention / Failed / Cancelled / Expired
+Conversation or task (classification may be initiated by April or the user)
+Task: Requested → Authorized → Queued → Running → Verifying → Completed
+Alternative outcomes: Needs attention / Failed / Cancelled / Paused
 A completed worker turn is not necessarily a verified task outcome.
-Checkpoint before retries; make external side effects idempotent.
 ```
+
+Every task has a concrete objective and acceptance criteria before delegated work starts; ask the user to clarify if these cannot be made sufficiently concrete. Completion requires both successful agreed checks and confirmation that the result meets the original objective. After verification failure, allow at most two automatic repair attempts before surfacing the blocker. Partial completion is acceptable when April presents a useful next action, question, or suggestion. Tasks do not expire automatically.
+
+Pause only work that depends on the missing user input or approval where possible. Spoken interruption affects conversation/playback, not delegated task lifecycle. Cancellation requires explicit user instruction.
+
+## Durable task state and recovery
+
+Pi harness with Pi Durable is the chosen agent-loop direction. Validate its recovery guarantees; use it for harness-level persistence, while April maintains its own authoritative domain task record alongside the Pi session. The task record includes status, parent/child links, checkpoints, authorization scope and changes, results, and evidence.
+
+Resume quietly after recovery unless the plan changes or user attention is needed. Keep a concise task brief with references to relevant discussion and artifacts rather than treating the entire conversation transcript as task state. Before retrying an external side effect whose outcome is uncertain, reconcile against the destination; ask the user if the outcome remains uncertain.
+
+## Delegation limits and escalation
+
+Default to a maximum delegation depth of three levels total and three concurrent subtasks per task. Descendants share the parent task's total budget. These are defaults, not hard-coded ceilings: a specialist may request increases based on task complexity, including through an applicable work mode such as deep research.
+
+Use one hierarchical escalation process for depth, concurrency, budget, tools/processes/models, permissions, and access. An agent may resolve a request only within its own policy and authority; otherwise escalate to its parent, continuing to April and finally the user. Persist the request, decision, and any changed limit, access, or permission in the task record/audit. Delegation does not itself expand authority. Existing mandatory user approvals remain in force, including explicit click approval for private-vault access.
+
+## Task contract and result evidence
+
+Every task declares its allowed resources/actions and budget. Subtasks inherit those limits unless an escalation is approved; approved changes are persisted. Completion reports include the result, checks and outcomes, side effects, remaining uncertainty, and linked evidence where practical (for example, exact revision, test output, or artifact). These evidence details may be refined later.
+
+## Multi-device sessions
+
+Use multiplayer from day one, taking Pi Durable as the reference and validating its capabilities. Design voice mode for multiple devices: when a second device connects, offer to join the existing session or create a new one. Track activity per device and send task progress to each active device. Routing when no device is active is deferred for later design.
+
+Build capabilities to be cloud-capable where possible. If work requires an unavailable device-local capability, wait for that device to reconnect. After the approximately five-second voice recovery attempt fails, keep the task and conversation intact and wait for the user to resume manually.
 
 
 ## Native capability boundary
@@ -61,6 +87,8 @@ Storage clarification: both classes are cloud-hosted, encrypted by requirement a
 
 Confirmed: all requests route through the central approval agent. Private-vault access uses an overlay describing the scope and an explicit user button click; voice assent is insufficient. Proposed record fields: request and task identity, requesting specialist, vault/item references, operations, purpose, expiry, policy version, displayed scope, click/denial event, granted scope, revocation and execution evidence. Bind the recorded decision to the exact request and enforce grants outside the model. Final schema and trust mechanisms remain open.
 
+The central approval service evaluates requests against standing rules first. A higher-level agent may resolve an escalation only when its own policy allows; otherwise the request continues up the hierarchy to the user. The central service records and enforces the decision. Revocation immediately blocks further use and pauses dependent work while unrelated authorized work continues.
+
 Private-grant lifetime clarified: bind access to the approved task and expire it when that task ends. Do not carry the grant into subsequent tasks. Implement terminal-state and cleanup semantics explicitly.
 
 Sync conflict requirement: preserve both conflicting local/cloud versions and request user resolution before discarding either. Cloud-authoritative state must not silently overwrite unresolved local changes.
@@ -81,7 +109,7 @@ Confirmed user direction: Spoken interruption stops or redirects the conversatio
 
 ## Parent and child task authority
 
-Confirmed direction: Specialist agents may delegate further to subagents within the original task authority; delegation is not restricted to the main interaction agent. Represent parent/child task relationships and return results through the hierarchy while April remains the single user-facing coordinator. Delegation does not expand private-data access or permissions. Depth/concurrency limits, budget allocation, conflict handling and cancellation propagation remain implementation decisions.
+Confirmed direction: Specialist agents may delegate further to subagents within the original task authority; delegation is not restricted to the main interaction agent. Represent parent/child task relationships and return results through the hierarchy while April remains the single user-facing coordinator. Delegation does not expand private-data access or permissions. Default limits are three levels total and three concurrent subtasks per task, with descendant work sharing the parent budget; increases follow the hierarchical escalation process above. Conflict handling and cancellation propagation still require implementation design.
 
 Pause requests include the user's reason. The coordinator resolves which descendants pause or continue from that reason and records the decision; pause does not automatically apply identically to every child. Preserve task lineage, user intent and existing authority when resuming.
 
@@ -129,6 +157,8 @@ Confirmed roles: integration, specialist and renderer. Proposed contract fields,
 - Artifact media/schema support and isolated rendering/messaging boundaries for renderers.
 
 Compatibility, packaging, secrets delivery, isolation mechanism and multi-role package structure remain engineering choices. Stuck specialist work escalates to the user under the confirmed policy.
+
+Execution defaults: integrations and specialists run in the cloud unless they require a local device, in which case they use a scoped local endpoint. Artifact renderers run in an isolated client surface. Defer plugin updates incompatible with the current April host/core, keeping the working version active. Interactive artifacts are display-only by default with no file or network access; specific access goes through the central approval flow.
 
 ## Plugin version binding
 
