@@ -6,6 +6,12 @@ A proposed sequence of useful vertical slices.
 
 Recovered from the “April’s Cloud-First Architecture” conversation: first define the cloud task runtime and the lightweight client's connection to it, then evaluate the GUI framework. The user explicitly wants the component details refined before starting the first implementation slice.
 
+### Immediate next action: Mac GUI framework shortlist
+
+- [ ] Prepare a research-based shortlist and initial recommendation without selecting a framework or starting implementation; present it to the user for review.
+- [ ] After review, compare the candidates with the same small Mac prototype: voice activation/overlay plus a basic artifact view. Measure idle resource use and fluidity under voice/artifact load; derive numeric targets from observed results rather than guessing them in advance.
+- [ ] Present the comparison and final recommendation before selecting a framework. This evaluation prototype is not the first product implementation slice.
+
 Work through these designs in order. For each, record responsibilities, authoritative state, interfaces/events, permission boundaries, failure/recovery behavior, unresolved decisions and acceptance criteria. A component remains proposed until its design is resolved; a checklist entry is not an implementation claim.
 
 - [ ] **Cloud runtime and sessions** — Main interaction coordinator, conversation/vault scope, specialist job lifecycle, independent verification, durable progress, cancellation and reconnect-independent execution.
