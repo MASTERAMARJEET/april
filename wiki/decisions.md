@@ -568,4 +568,6 @@ Imported the clean `file_sync` repository under `file_sync/` using Git subtree, 
 
 ### Mac client and GUI evaluation
 
-Before selecting or implementing a GUI framework, compare a shortlist by building the same small Mac prototype: voice activation/overlay plus a basic artifact view. Measure idle resource use and fluidity under voice/artifact load; derive numeric targets from observed results rather than guessing them in advance. Present the shortlist and recommendation before selecting a framework. No framework is selected by this evaluation plan.
+Selected by the user on 4 December 2026: **SwiftUI with AppKit where needed** for the Mac client. Other viable options exist (including Tauri and Electron), but none is a stronger fit for April's Mac-first client and native voice overlay.
+
+No framework-comparison or validation prototype is needed before proceeding. Measure idle resource use and fluidity under representative voice/artifact load during implementation and device validation; derive numeric targets from observed results rather than guessing them in advance.

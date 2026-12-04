@@ -181,7 +181,7 @@ Native adapters implement accessibility inspection/actions/events, screen captur
 
 Expose capability availability and permission state explicitly. Use scoped, short-lived element references and distinguish unsupported operations, denied permissions, stale references and transient errors. Preserve platform-specific semantics rather than promising identical behavior. Recheck authorization at the local execution boundary.
 
-Keep real-time audio work independent of UI repainting. A separate native helper process is a proposal to evaluate, not a confirmed requirement. The GUI consumes core state and invokes capability contracts; the UI framework and core language are not selected.
+Keep real-time audio work independent of UI repainting. A separate native helper process is a proposal to evaluate, not a confirmed requirement. The GUI consumes core state and invokes capability contracts. The selected Mac UI direction is SwiftUI with AppKit where needed.
 
 ## Offline-first clients and cloud authority
 

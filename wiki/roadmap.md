@@ -6,11 +6,11 @@ A proposed sequence of useful vertical slices.
 
 Recovered from the “April’s Cloud-First Architecture” conversation: first define the cloud task runtime and the lightweight client's connection to it, then evaluate the GUI framework. The user explicitly wants the component details refined before starting the first implementation slice.
 
-### Immediate next action: Mac GUI framework shortlist
+### Immediate next action: proceed with the selected Mac GUI direction
 
-- [ ] Prepare a research-based shortlist and initial recommendation without selecting a framework or starting implementation; present it to the user for review.
-- [ ] After review, compare the candidates with the same small Mac prototype: voice activation/overlay plus a basic artifact view. Measure idle resource use and fluidity under voice/artifact load; derive numeric targets from observed results rather than guessing them in advance.
-- [ ] Present the comparison and final recommendation before selecting a framework. This evaluation prototype is not the first product implementation slice.
+- [x] Present a research-based shortlist and initial recommendation; the user selected SwiftUI with AppKit where needed as the Mac UI direction.
+- [x] Skip a framework-comparison/validation prototype; proceed without a separate POC.
+- [ ] Measure idle resource use and fluidity under representative voice/artifact load during implementation and device validation, deriving numeric targets from observed results.
 
 Work through these designs in order. For each, record responsibilities, authoritative state, interfaces/events, permission boundaries, failure/recovery behavior, unresolved decisions and acceptance criteria. A component remains proposed until its design is resolved; a checklist entry is not an implementation claim.
 
@@ -19,7 +19,7 @@ Work through these designs in order. For each, record responsibilities, authorit
 - [ ] **Vaults, memory and synchronization** — Cloud-backed files, local copies, conflict resolution, encryption/key custody, provenance, quiet memory and sensitive-data exclusions.
 - [ ] **Approval and policy service** — Request routing, trusted overlay decisions, reviewed learned allowances, task-end grant expiry, revocation, audit and enforcement outside the model.
 - [ ] **Plugins and specialist contracts** — App/tool integrations, specialist agents, artifact renderers, compatibility, lifecycle and isolated interactive execution. Detailed plugin deep dive remains planned, not complete.
-- [ ] **Mac client and GUI evaluation** — Voice overlay, focus/display behavior, integrated artifact workspace, accessibility and measured efficiency/fluidity on the recorded Mac baseline. Evaluate frameworks against the earlier contracts rather than assuming a choice.
+- [ ] **Mac client and GUI implementation** — Build the selected SwiftUI/AppKit client; measure voice overlay, focus/display behavior, integrated artifact workspace, accessibility and efficiency/fluidity on the recorded Mac baseline.
 - [ ] **Coding/release bootstrap and validation plan** — April-only GitHub repositories, Cloudflare build/test flow, Mac-specific validation, dev preview, PR evidence and user-approved production release.
 
 Then define and implement the smallest end-to-end slice against those contracts. Avoid reopening confirmed product preferences while resolving engineering choices. Research provider-specific capabilities when that component is evaluated; use Exa preferentially and primary sources.
@@ -80,7 +80,7 @@ The user intends self-extension as the development strategy. It is not permissio
 - [ ] **Build a fake platform adapter** — Exercise supported, unsupported, denied and stale-target outcomes without macOS dependencies.
 - [ ] **Implement one macOS accessibility slice** — Discover a target, read its tree, observe a change and execute one scoped action with permission handling.
 - [ ] **Validate shared core on all three OSes** — Add a CI matrix when code exists; UI/native features may remain macOS-only initially.
-- [ ] **Validate documents and interruptible audio** — Choose the UI only after testing the same workload against shortlisted frameworks.
+- [ ] **Validate documents and interruptible audio** — Test the selected UI during implementation and device validation.
 - [ ] **Add Windows and Linux adapters later** — Define the supported Linux environments and capability differences before promising parity.
 
 ## Integration follow-up
