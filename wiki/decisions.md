@@ -560,7 +560,11 @@ Confirmed defaults: integrations and specialists run in the cloud unless they ne
 
 ### File-sync project relationship
 
-Co-develop the existing `file_sync` project separately for now; reconsider incorporating it as an April package once the integration boundary is clear. Its proposed Rust sync core and Cloudflare API appear relevant, but client-language/platform timing and file constraints need evaluation. Keep synchronization separate from agent authorization: syncing a private vault does not grant agents permission to read it.
+Initial direction was to co-develop `file_sync` separately. Superseded on 4 December 2026: integrate its design into April while preserving its repository history, then co-develop it as an April subsystem. Its proposed Rust sync core and Cloudflare API appear relevant, but client-language/platform timing and file constraints still need evaluation. Keep synchronization separate from agent authorization: syncing a private vault does not grant agents permission to read it.
+
+### File-sync subsystem integrated
+
+Imported the clean `file_sync` repository under `file_sync/` using Git subtree, preserving its existing commit history. The source checkout remains at `/Users/amar/Codes/my_repos/file_sync` as a safety copy for now. This is a design package, not implemented sync infrastructure. Keep its API and implementation boundaries aligned with April's cloud-authoritative vaults, private-data grants, and Mac-first client plan.
 
 ### Mac client and GUI evaluation
 

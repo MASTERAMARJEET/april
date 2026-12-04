@@ -118,6 +118,8 @@ Caveat: R2 is object storage, not by itself an access policy, backup plan, or se
 
 [Source](https://developers.cloudflare.com/r2/)
 
+The integrated [`file_sync` subsystem plan](../file_sync/plans/architecture.md) proposes a Rust shared sync core and a Cloudflare Worker API backed by a SQLite Durable Object per workspace and private R2 object storage. Treat this as the current sync design candidate, not deployed infrastructure or a finalized April vault authorization design. Sync/storage permissions must remain separate from task-scoped agent access to private vault contents.
+
 ## AI Search / Vectorize
 
 Layer: Optional retrieval

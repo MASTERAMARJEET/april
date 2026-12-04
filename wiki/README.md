@@ -12,6 +12,7 @@ A living design for a personal agent system: one interaction agent across device
 - [Roadmap](roadmap.md)
 - [Interactive memory exploration](workspace/memory-exploration.html) — lifecycle, forgetting, April fit and evaluation; available in every workspace dropdown.
 - [Memory research](research/memory.md) — design references, open questions, and April memory decisions.
+- [File-sync subsystem plan](../file_sync/plans/architecture.md) — integrated Rust sync core and Cloudflare file-service design.
 - [Ideas and working notes](ideas.md)
 - [Interactive design workspace](workspace/agent-system-workspace.html)
 - [Interactive concept demo](workspace/april-experience-demo.html) — a scripted local simulation of voice activation, research artifacts, feature review and private-task approval. No actual microphone, accounts, repository or cloud services are connected.
@@ -19,7 +20,7 @@ A living design for a personal agent system: one interaction agent across device
 - [Client and GUI exploration seed](workspace/client-exploration.seed.json) — platform-agnostic core with Mac integration first, 15 choices, decisions, open questions, and ten proposed experiments (31 October 2026).
 - [Interactive client and GUI exploration](workspace/client-exploration.html) — open in a browser; includes editable choices, experiments, decisions, notes, and JSON import/export. Browser edits save locally and do not automatically update the seed or TSX file.
 
-All project artifacts have their canonical files in this `wiki/` directory. Open the browser-ready HTML for the interactive experience. The earlier app-managed TSX copy is superseded as the entry point; its source is preserved here for reference.
+Product wiki artifacts have their canonical files in this `wiki/` directory. The reusable file-sync subsystem plan lives in [`file_sync/plans/`](../file_sync/plans/architecture.md). Open the browser-ready HTML for the interactive experience. The earlier app-managed TSX copy is superseded as the entry point; its source is preserved here for reference.
 
 ## Interactive maps
 
